@@ -11,7 +11,7 @@ for cat in ('capsule', 'pill'):
             subprocess.run(['python3', 'harness.py', 'score', cat, 'r18', '192', method, tag,
                             str(cs), '1.0', str(s)], check=True, stdout=subprocess.DEVNULL)
         vals = []
-        for f in sorted(glob.glob('scores/%s_r18_192_%s*.npz' % (cat, tag))):
+        for f in sorted(glob.glob('scores/%s_r18_192_%s_%s*.npz' % (cat, method, tag))):
             d = np.load(f, allow_pickle=True)
             vals.append(roc_auc_score(d['y'], d['score']))
         rows.append(dict(category=cat, config=label, seeds=len(vals),

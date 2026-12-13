@@ -2,6 +2,7 @@
 # Reproduce every table and figure in the paper. CPU only, one core, about 15 minutes.
 set -euo pipefail
 python3 -m pip install -r requirements.txt
+mkdir -p feats scores results figures
 python3 fetch.py                        # MVTec AD pill + capsule with masks, not redistributed
 for cat in capsule pill; do
   python3 harness.py feats "$cat" r18 192
